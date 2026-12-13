@@ -1,18 +1,20 @@
+import { Hono } from 'hono';
 import type { Context } from 'hono';
 import bcrypt from 'bcrypt';
 import { findUserByEmail } from '../db/userQueries.js';
-import { LoginPage } from '../views/auth/LoginPage.js';
+import { BaseLayout } from '../BaseLayout.js'
 
-export const showLoginPage = (c: Context) => {
-  return c.html(<LoginPage />);
-};
 
 interface LoginBody {
   email?: string;
   password?: string;
 }
 
-export const handleLogin = async (c: Context) => {
+const showLoginPage = (c: Context) => {
+  return c.html(<BaseLayout title='test'><script src="/public/js/login.js"></script></BaseLayout>);
+};
+
+const handleLogin = async (c: Context) => {
   try {
     const { email, password } = await c.req.json<LoginBody>();
     if (!email || !password) {
@@ -34,3 +36,9 @@ export const handleLogin = async (c: Context) => {
     return c.json({ error: 'Internal server error' }, 500);
   }
 };
+
+const authRoutes = new Hono();
+authRoutes.get('/login', showLoginPage);
+authRoutes.post('/api/login', handleLogin);
+
+export default authRoutes;
