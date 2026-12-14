@@ -1,6 +1,5 @@
 // public/js/login.js
 
-const html = String.raw;
 // Read server-injected data safely with a fallback
 const template = html`
  <div>
@@ -23,6 +22,7 @@ const template = html`
         placeholder="Email address"
         prepend-inner-icon="mdi-email-outline"
         variant="outlined"
+        v-model="email"
       ></v-text-field>
 
       <div class="text-body-large text-medium-emphasis d-flex align-center justify-space-between">
@@ -44,6 +44,7 @@ const template = html`
         placeholder="Enter your password"
         prepend-inner-icon="mdi-lock-outline"
         variant="outlined"
+        v-model="password"
         @click:append-inner="visible = !visible"
       ></v-text-field>
 
@@ -63,6 +64,7 @@ const template = html`
         size="large"
         variant="tonal"
         block
+        @click="login"
       >
         Log In
       </v-btn>
@@ -82,5 +84,10 @@ const template = html`
 `
   function main() {
     const visible = ref(false)
-    return { visible }
+    const email = ref('')
+    const password = ref('')
+    function login() {
+
+    }
+    return { visible, email, password, login }
   }

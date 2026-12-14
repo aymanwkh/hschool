@@ -37,3 +37,4 @@ function disagree() {
   confirm.show = false
   if (confirmResult) confirmResult(false)
 }
+const html = String.raw;

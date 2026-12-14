@@ -30,4 +30,27 @@ export async function initDb() {
     })
     .onConflict((oc) => oc.column('email').doNothing())
     .execute();
+  await db
+    .insertInto('users')
+    .values({
+      email: '1',
+      password: await bcrypt.hash('123', 10),
+    })
+    .onConflict((oc) => oc.column('email').doNothing())
+    .execute();
+  await db.schema
+    .createTable('pages')
+    .ifNotExists()
+    .addColumn('id', 'integer', (col) => col.primaryKey().autoIncrement())
+    .addColumn('name', 'text', (col) => col.notNull().unique())
+    .addColumn('path', 'text', (col) => col.notNull())
+    .execute();
+  await db
+    .insertInto('pages')
+    .values({
+      name: 'pages',
+      path: '/home/pages',
+    })
+    .onConflict((oc) => oc.column('name').doNothing())
+    .execute();
 }
