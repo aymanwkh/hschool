@@ -1,5 +1,5 @@
 const app = Vue.createApp({
-  template, 
+  template: template + extraTemplate, 
   setup() {
     return { snackbar, msg, error, confirm, showConfirm, disagree, agree, ...main() }
   }

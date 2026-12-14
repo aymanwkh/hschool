@@ -86,8 +86,19 @@ const template = html`
     const visible = ref(false)
     const email = ref('')
     const password = ref('')
-    function login() {
-
+    async function login() {
+      const response = await fetch('/api/login', {
+          method: 'POST', // Specify the method
+          headers: {
+              'Content-Type': 'application/json', // Indicate the content type
+          },
+          body: JSON.stringify({email: email.value, password: password.value}), // Convert the data to a JSON string
+      })
+      const data = await response.json()
+      if (response.ok) {
+          sessionStorage.setItem("flashMessage", "عودا حميدا");
+          window.location.href = data.redirectUrl
+      }
     }
     return { visible, email, password, login }
   }
